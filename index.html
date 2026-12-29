@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Faadumo ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Georgia,serif;
+ background:#160817;
+ color:white;
+ overflow-x:hidden;
+}
+
+.hero{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ background:radial-gradient(circle,#9d477e,#421a49 55%,#130818);
+}
+
+h1{
+ color:#ffd0eb;
+ font-size:clamp(38px,9vw,65px);
+ text-shadow:0 0 25px #ff69bc;
+}
+
+p{line-height:1.9;color:#ffe0f1}
+
+.subtitle{
+ letter-spacing:4px;
+ color:#ffc0df;
+ font-size:12px;
+ margin-bottom:20px;
+}
+
+/* 3D GIFT */
+
+.gift-area{
+ margin:70px auto;
+ width:180px;
+ height:150px;
+ position:relative;
+ cursor:pointer;
+ perspective:800px;
+}
+
+.gift{
+ position:absolute;
+ bottom:0;
+ left:15px;
+ width:150px;
+ height:110px;
+ border-radius:8px;
+ background:linear-gradient(135deg,#ffb4dc,#cf2788);
+ box-shadow:0 20px 40px #0008;
+}
+
+.gift:before{
+ content:"";
+ position:absolute;
+ left:62px;
+ width:26px;
+ height:100%;
+ background:#ffe3a9;
+}
+
+.gift:after{
+ content:"";
+ position:absolute;
+ top:40px;
+ width:100%;
+ height:22px;
+ background:#ffe3a9;
+}
+
+.lid{
+ position:absolute;
+ top:-25px;
+ left:-10px;
+ width:170px;
+ height:30px;
+ background:linear-gradient(135deg,#ffc5e5,#e23d9b);
+ border-radius:8px;
+ transition:1s;
+ z-index:3;
+}
+
+.bow{
+ position:absolute;
+ top:-60px;
+ left:55px;
+ font-size:45px;
+}
+
+.open .lid{
+ transform:translate(-25px,-80px) rotate(-25deg);
+}
+
+button{
+ border:none;
+ padding:14px 27px;
+ border-radius:30px;
+ color:white;
+ background:linear-gradient(135deg,#ff91ce,#a52c78);
+ cursor:pointer;
+ margin:12px;
+ box-shadow:0 8px 25px #ff5eae55;
+}
+
+#surprise{display:none}
+#surprise.show{display:block;animation:reveal 1.5s}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+section{
+ padding:65px 18px;
+ text-align:center;
+}
+
+.message{
+ max-width:750px;
+ margin:30px auto;
+ padding:35px 23px;
+ background:linear-gradient(145deg,#ffffff1c,#ffffff08);
+ border:1px solid #ffb0dc66;
+ border-radius:25px;
+ box-shadow:0 15px 50px #0005;
+ backdrop-filter:blur(12px);
+}
+
+.message p{
+ margin-top:20px;
+ font-size:16px;
+}
+
+.message h2{
+ color:#ffc4e5;
+ margin-bottom:15px;
+}
+
+/* ANIMATED PHOTO COLLECTION */
+
+.collection{
+ max-width:950px;
+ margin:35px auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:25px;
+ perspective:1000px;
+}
+
+.photo{
+ height:280px;
+ padding:9px;
+ border-radius:20px;
+ background:linear-gradient(135deg,#ffe0f1,#c23a88,#ffe0f1);
+ box-shadow:0 15px 35px #0008;
+ animation:float 4s ease-in-out infinite;
+ overflow:hidden;
+}
+
+.photo:nth-child(even){animation-delay:1s}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:14px;
+ animation:zoom 7s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px) rotateY(5deg)}
+}
+
+@keyframes zoom{
+ to{transform:scale(1.12)}
+}
+
+/* SLIDER */
+
+.slider{
+ max-width:430px;
+ margin:30px auto;
+ overflow:hidden;
+ border:3px solid #ffb4dc;
+ border-radius:22px;
+ box-shadow:0 15px 45px #ff4da655;
+}
+
+.slider img{
+ width:100%;
+ height:420px;
+ object-fit:cover;
+ display:block;
+ animation:zoom 6s infinite alternate;
+}
+
+.caption{
+ padding:15px;
+ color:#ffd0e8;
+}
+
+/* COMPLIMENTS */
+
+.compliments{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:18px;
+ max-width:850px;
+ margin:30px auto;
+}
+
+.item{
+ padding:25px 15px;
+ background:#ffffff12;
+ border:1px solid #ffb0dc55;
+ border-radius:20px;
+ transition:.4s;
+}
+
+.item:hover{transform:translateY(-8px)}
+
+.item h3{color:#ffc4e5;margin:12px}
+
+/* DECORATIONS */
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ pointer-events:none;
+ z-index:10;
+ animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+footer{
+ text-align:center;
+ padding:40px;
+ background:#100612;
+ color:#ffc0e2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FRONT PAGE -->
+
+<div class="hero">
+
+<div class="subtitle">A SPECIAL GIFT FOR SOMEONE SPECIAL</div>
+
+<h1>FAADUMO ❤️</h1>
+
+<p>A little surprise made just for you.</p>
+
+<div class="gift-area" id="giftArea" onclick="openGift()">
+ <div class="gift">
+  <div class="lid"></div>
+  <div class="bow">🎀</div>
+ </div>
+</div>
+
+<button onclick="openGift()">OPEN YOUR GIFT ✨</button>
+
+<p>Something beautiful is waiting for you...</p>
+
+</div>
+
+<!-- MAIN SURPRISE -->
+
+<div id="surprise">
+
+<section>
+
+<h1>Happy Birthday 🌸</h1>
+
+<div class="message">
+
+<h2>Dear FAADUMO C/RAXMAAN ❤️</h2>
+
+<p>
+In kasta oo aanan hadal ku soo koobi karin
+waxa aad ii tahay, haddana waxaad ii tahay
+saaxiib, walaal iyo qof qiimo gaar ah ku leh
+noloshayda.
+
+Waxaan kuu rajaynayaa nolol wanaagsan,
+qosol, farxad, raynrayn iyo guulo aan dhammaad lahayn.
+
+Waxaan Ilaahay kaaga baryayaa inuu mar walba
+kuu daayo qosolkaaga quruxda badan,
+qalbigaagana ka buuxiyo farxad iyo xasillooni.
+
+Waxaan kuu rajaynayaa nolol caafimaad leh,
+farxad leh iyo mustaqbal qurux badan.
+
+Weligaa ha lumin dhoolla-caddayntaada,
+hana iloobin qiimaha aad leedahay.
+
+Waxaan rajaynayaa in maalmahaaga soo socda
+ay ka qurux badnaadaan kuwii kaa horreeyay,
+riyooyinkaaguna ay mid mid u rumoobaan.
+
+Ilaahay ha kuu fududeeyo wax kasta oo wanaagsan,
+hana kaa ilaaliyo murugo iyo dhibaato.
+
+Ugu dambayn, FAADUMO, waxaad mudan tahay
+farxad, qadarin iyo wax kasta oo wanaagsan.
+
+</p>
+
+<h2 style="margin-top:25px">
+HAPPY BIRTHDAY BEAUTIFUL! ❤️
+</h2>
+
+<p>May Allah bless you always 🌷</p>
+
+</div>
+</section>
+
+<!-- PHOTO SLIDER -->
+
+<section>
+
+<h1>Your Beautiful Memories 📸</h1>
+
+<p>Every picture tells a beautiful story.</p>
+
+<div class="slider">
+
+<img id="mainPhoto" src="images/faadumo1.jpg"
+alt="Faadumo">
+
+<div class="caption" id="caption">
+A beautiful memory 🌸
+</div>
+
+</div>
+
+<button onclick="previous()">❮ Previous</button>
+<button onclick="next()">Next ❯</button>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+
+<section>
+
+<h1>Emotion Collection 💗</h1>
+
+<p>Your special moments in one beautiful place.</p>
+
+<div class="collection">
+
+<div class="photo">
+<img src="images/faadumo1.jpg.jpeg" alt="Faadumo 1">
+</div>
+
+<div class="photo">
+<img src="images/faadumo2.jpg.jpeg" alt="Faadumo 2">
+</div>
+
+<div class="photo">
+<img src="images/faadumo3.jpg.jpeg" alt="Faadumo 3">
+</div>
+
+<div class="photo">
+<img src="images/faadumo4.jpg.jpeg" alt="Faadumo 4">
+</div>
+
+</div>
+
+</section>
+
+<!-- COMPLIMENTS -->
+
+<section>
+
+<h1>What Makes You Special ✨</h1>
+
+<div class="compliments">
+
+<div class="item">
+<h3>🌸 Your Smile</h3>
+<p>A beautiful smile worth celebrating.</p>
+</div>
+
+<div class="item">
+<h3>💎 Your Personality</h3>
+<p>A unique personality that makes you special.</p>
+</div>
+
+<div class="item">
+<h3>🦋 Your Beauty</h3>
+<p>Your own lovely and unique presence.</p>
+</div>
+
+<div class="item">
+<h3>🌹 Your Future</h3>
+<p>May your future be full of happiness and success.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section>
+
+<div class="message">
+
+<h1>One Last Thing 💌</h1>
+
+<p>
+This little surprise comes with lots of
+good wishes and appreciation.
+
+May your life always be filled with
+beautiful memories and endless happiness.
+
+Keep smiling, keep shining and
+never stop being yourself.
+
+</p>
+
+<h2 style="margin-top:25px">
+FAADUMO C/RAXMAAN ❤️
+</h2>
+
+<p>Forever wishing you the best! 🌸</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+FAADUMO C/RAXMAAN
+<br><br>
+A SPECIAL BIRTHDAY EXPERIENCE ❤️
+</footer>
+
+<script>
+
+let opened=false;
+
+function openGift(){
+
+ if(opened)return;
+ opened=true;
+
+ document.getElementById("giftArea").classList.add("open");
+
+ setTimeout(()=>{
+  document.getElementById("surprise").classList.add("show");
+  document.getElementById("surprise").scrollIntoView({
+   behavior:"smooth"
+  });
+ },1000);
+
+}
+
+/* PHOTO ANIMATION */
+
+const photos=[
+ "images/faadumo1.jpg",
+ "images/faadumo2.jpg",
+ "images/faadumo3.jpg",
+ "images/faadumo4.jpg"
+];
+
+const captions=[
+ "A beautiful memory 🌸",
+ "Elegance and grace ✨",
+ "Keep shining, Faadumo 💗",
+ "A special person, always 🌹"
+];
+
+let index=0;
+
+function displayPhoto(){
+
+ const img=document.getElementById("mainPhoto");
+
+ img.style.opacity="0";
+
+ setTimeout(()=>{
+  img.src=photos[index];
+  document.getElementById("caption").textContent=captions[index];
+  img.style.opacity="1";
+ },300);
+
+}
+
+function next(){
+ index=(index+1)%photos.length;
+ displayPhoto();
+}
+
+function previous(){
+ index=(index-1+photos.length)%photos.length;
+ displayPhoto();
+}
+
+setInterval(next,5000);
+
+/* FLOATING EFFECTS */
+
+function createDecoration(){
+
+ const el=document.createElement("div");
+
+ el.className="heart";
+
+ const decorations=["🌸","💗","✨","🦋","🌷"];
+
+ el.textContent=decorations[
+ Math.floor(Math.random()*decorations.length)
+ ];
+
+ el.style.left=Math.random()*100+"vw";
+ el.style.fontSize=(18+Math.random()*20)+"px";
+
+ document.body.appendChild(el);
+
+ setTimeout(()=>el.remove(),7000);
+
+}
+
+setInterval(createDecoration,900);
+
+</script>
+
+</body>
+</html>
